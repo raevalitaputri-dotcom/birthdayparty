@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Raevalita's Birthday Picnic</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:40px 20px;
+
+  overflow-x:hidden;
+
+  font-family:'Quicksand', sans-serif;
+
+  background:
+linear-gradient(rgba(255,255,255,0.22), rgba(255,255,255,0.22)),
+url('background.jfif');
+
+background-size:auto 100%;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:scroll;
+background-color:#f5ece6;
+}
+
+/* MUSIC */
+.music{
+
+  position:fixed;
+
+  top:20px;
+  right:20px;
+
+  background:rgba(255,255,255,0.78);
+
+  backdrop-filter:blur(10px);
+
+  padding:12px 18px;
+
+  border-radius:50px;
+
+  font-size:13px;
+
+  color:#7c635b;
+
+  z-index:999;
+
+  box-shadow:0 5px 18px rgba(0,0,0,0.08);
+}
+
+/* CARD */
+.invitation-card{
+
+  width:100%;
+  max-width:500px;
+
+  background:
+  rgba(255,250,245,0.92);
+
+  backdrop-filter:blur(8px);
+
+  border-radius:28px;
+
+  padding:55px 38px;
+
+  text-align:center;
+
+  position:relative;
+
+  overflow:hidden;
+
+  border:
+  1px solid rgba(255,255,255,0.5);
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,0.16);
+
+  animation:fade 1s ease;
+}
+
+@keyframes fade{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* TAPE */
+.tape{
+
+  width:120px;
+  height:35px;
+
+  background:
+  rgba(248,190,185,0.45);
+
+  position:absolute;
+
+  top:-12px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  border-radius:4px;
+
+  backdrop-filter:blur(4px);
+}
+
+/* MINI TEXT */
+.mini-text{
+
+  letter-spacing:4px;
+
+  font-size:11px;
+
+  color:#8b7468;
+
+  margin-bottom:22px;
+
+  margin-top:10px;
+}
+
+/* TITLE */
+.title{
+
+  line-height:0.9;
+
+  margin:0;
+}
+
+.title span{
+
+  display:block;
+
+  font-family:'Parisienne', cursive;
+
+  font-weight:400;
+}
+
+.pink{
+  color:#df9288;
+  font-size:92px;
+}
+
+.green{
+  color:#8e9d64;
+  font-size:82px;
+}
+
+.yellow{
+  color:#e4b75e;
+  font-size:78px;
+}
+
+/* BADGE */
+.badge{
+
+  display:inline-block;
+
+  margin-top:24px;
+
+  background:#f7ddd5;
+
+  color:#6d564c;
+
+  padding:11px 24px;
+
+  border-radius:40px;
+
+  font-size:14px;
+
+  box-shadow:
+  0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* DESCRIPTION */
+.description{
+
+  margin-top:30px;
+
+  line-height:2;
+
+  color:#745f57;
+
+  font-size:14px;
+}
+
+/* INFO BOX */
+.info-box{
+
+  margin-top:38px;
+
+  text-align:left;
+}
+
+.item{
+
+  display:flex;
+
+  gap:16px;
+
+  margin-bottom:24px;
+
+  padding-bottom:20px;
+
+  border-bottom:1px dashed #efcfc5;
+}
+
+.item:last-child{
+  border-bottom:none;
+  margin-bottom:0;
+}
+
+.icon{
+
+  width:54px;
+  height:54px;
+
+  border-radius:50%;
+
+  background:#f8e5d9;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:22px;
+
+  flex-shrink:0;
+
+  box-shadow:
+  0 4px 10px rgba(0,0,0,0.04);
+}
+
+.item h3{
+
+  margin:0 0 5px;
+
+  color:#6f564d;
+
+  font-size:16px;
+}
+
+.item p{
+
+  margin:0;
+
+  color:#856d62;
+
+  line-height:1.8;
+
+  font-size:14px;
+}
+
+.soft{
+  color:#df988b;
+}
+
+/* DRESSCODE */
+.dresscode{
+
+  margin-top:32px;
+
+  border:1.5px dashed #efcec3;
+
+  border-radius:25px;
+
+  padding:24px;
+
+  background:#fffdf9;
+}
+
+.dresscode h3{
+
+  margin:0 0 10px;
+
+  font-family:'Parisienne', cursive;
+
+  color:#de9b8f;
+
+  font-size:42px;
+
+  font-weight:400;
+}
+
+.dresscode p{
+
+  color:#78655d;
+
+  line-height:1.8;
+
+  font-size:14px;
+}
+
+/* NOTE */
+.note{
+
+  margin-top:24px;
+
+  background:#edf0de;
+
+  padding:18px;
+
+  border-radius:18px;
+
+  color:#6f6a59;
+
+  line-height:1.8;
+
+  font-size:13px;
+}
+
+/* BUTTON */
+.maps-btn{
+
+  display:block;
+
+  margin-top:30px;
+
+  text-decoration:none;
+
+  background:
+  linear-gradient(
+    135deg,
+    #efb1a5,
+    #e59b90
+  );
+
+  color:white;
+
+  padding:17px;
+
+  border-radius:50px;
+
+  font-weight:600;
+
+  transition:0.3s;
+
+  box-shadow:
+  0 8px 20px rgba(233,165,154,0.35);
+}
+
+.maps-btn:hover{
+
+  transform:translateY(-3px);
+
+  background:
+  linear-gradient(
+    135deg,
+    #e59b90,
+    #dd8f83
+  );
+}
+
+/* FLOWERS */
+.flower{
+
+  position:absolute;
+
+  opacity:0.75;
+}
+
+.one{
+  top:24px;
+  right:26px;
+  font-size:24px;
+}
+
+.two{
+  bottom:22px;
+  left:24px;
+  font-size:28px;
+}
+
+/* FOOTER */
+footer{
+
+  margin-top:24px;
+
+  font-size:12px;
+
+  color:#9d897d;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+
+  body{
+    padding:24px 14px;
+    background-attachment:scroll;
+  }
+
+  .invitation-card{
+    padding:45px 24px;
+    border-radius:24px;
+  }
+
+  .pink{
+    font-size:68px;
+  }
+
+  .green{
+    font-size:60px;
+  }
+
+  .yellow{
+    font-size:56px;
+  }
+
+  .music{
+    top:14px;
+    right:14px;
+    font-size:12px;
+    padding:10px 15px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<div class="music">
+🎵 Playing: Sunflower
+</div>
+
+<!-- CARD -->
+<div class="invitation-card">
+
+<div class="tape"></div>
+
+<div class="flower one">🌸</div>
+<div class="flower two">🌼</div>
+
+<p class="mini-text">
+YOU’RE INVITED TO
+</p>
+
+<h1 class="title">
+
+<span class="pink">
+Raevalita’s
+</span>
+
+<span class="green">
+Birthday
+</span>
+
+<span class="yellow">
+Picnic
+</span>
+
+</h1>
+
+<div class="badge">
+24th Birthday Celebration
+</div>
+
+<p class="description">
+Let’s celebrate with good vibes,<br>
+sunshine, delicious snacks,<br>
+and people I love! ♡
+</p>
+
+<!-- DATE -->
+<div class="info-box">
+
+<div class="item">
+
+<div class="icon">📅</div>
+
+<div>
+<h3>Date</h3>
+<p>Sunday, 5 July 2026</p>
+</div>
+
+</div>
+
+<!-- TIME -->
+<div class="item">
+
+<div class="icon">⏰</div>
+
+<div>
+<h3>Time</h3>
+
+<p>
+15.00 WIB <br>
+
+<span class="soft">
+Please be on time! ♡
+</span>
+
+</p>
+
+</div>
+
+</div>
+
+<!-- LOCATION -->
+<div class="item">
+
+<div class="icon">📍</div>
+
+<div>
+
+<h3>Location</h3>
+
+<p>
+Lagoon Mall Park <br>
+Mayjend Sungkono, Surabaya
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DRESSCODE -->
+<div class="dresscode">
+
+<h3>Dresscode</h3>
+
+<p>
+🌈 Colorful Outfit <br>
+(Please avoid black outfits)
+</p>
+
+</div>
+
+<!-- NOTE -->
+<div class="note">
+♡ Please arrive on time so we can enjoy
+the picnic and sunset together!
+</div>
+
+<!-- MAPS BUTTON -->
+<a
+href="https://maps.google.com/?q=Lagoon+Mall+Park+Mayjend+Sungkono+Surabaya"
+target="_blank"
+class="maps-btn"
+>
+📍 View Location on Maps
+</a>
+
+<footer>
+© 2026 Raevalita's Birthday Picnic ♡
+</footer>
+
+</div>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=acoustic-guitar-background-music-124008.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
